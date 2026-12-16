@@ -42,3 +42,30 @@ th, td { text-align:left; padding:.8rem; border-bottom:1px solid var(--bg); }
   nav { display:none; width:100%; }
   nav.open { display:grid; }
 }
+
+/* Utvidet design: resepsjon, steg, spørsmål og delte seksjoner */
+header { position:sticky; top:0; z-index:5; }
+.bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.5rem; }
+.bar h1, .bar h2, .bar p { margin:0; }
+.btn.dark, .cta .btn { background:var(--green); border-color:var(--green); color:var(--white); }
+.kpi { display:grid; grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr)); gap:1.5rem; margin-bottom:1.5rem; }
+.kpi div { background:var(--green); color:var(--white); border-radius:1.5rem; padding:1.5rem; }
+.kpi strong { display:block; font-size:3.5rem; line-height:1.1; color:var(--lime); }
+.card { background:var(--white); border-radius:1.5rem; padding:clamp(1rem, 3vw, 2rem); margin-bottom:1.5rem; }
+.card .table { padding:0; border-radius:0; }
+.card table { min-width:38rem; }
+th { background:var(--bg); }
+.search { display:flex; flex-wrap:wrap; gap:.7rem; align-items:center; margin-bottom:1rem; }
+.search input { flex:1; min-width:12rem; width:auto; }
+.search .btn { margin:0; }
+summary { cursor:pointer; min-height:44px; display:flex; align-items:center; font-weight:600; }
+.danger { background:#9B1C1C; color:var(--white); border:0; border-radius:2rem; padding:.6rem 1rem; cursor:pointer; min-height:44px; }
+.split { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap:2rem; align-items:center; }
+.split img { width:100%; border-radius:1.5rem; }
+.side { background:var(--green); color:var(--white); border-radius:1.5rem; padding:3rem; align-self:stretch; }
+.side h1 { color:var(--lime); font-size:clamp(2rem, 4vw, 3.5rem); }
+.steps { list-style:none; padding:0; counter-reset:steg; }
+.steps li { counter-increment:steg; background:var(--white); border-radius:1.5rem; padding:2rem; border-top:8px solid var(--lime); }
+.steps h3::before { content:counter(steg) ". "; }
+.faq { max-width:50rem; margin-inline:auto; }
+.faq details { background:var(--white); border-radius:1rem; padding:.5rem 1.5rem; margin-bottom:.7rem; }

@@ -37,6 +37,11 @@ const server = app.listen(0, async () => {
     const panel = await call('/resepsjon/panel');
     assert.match(panel.text, /Kari Nordmann/);
     _csrf = panel.text.match(/name="_csrf" value="(\w+)"/)[1];
+    assert.match((await call('/resepsjon/eksport')).text, /Kari Nordmann/);
+    assert.doesNotMatch((await call('/resepsjon/panel?q=zzz')).text, /kari@/);
+    const id = db.prepare('SELECT id FROM users').get().id;
+    assert.equal((await call(`/resepsjon/slett/${id}`, { _csrf })).status, 302);
+    assert.equal(db.prepare('SELECT COUNT(*) n FROM users').get().n, 0);
     assert.equal((await call('/resepsjon/logg-ut', { _csrf })).status, 302);
     assert.equal((await call('/resepsjon/panel')).status, 302);
     assert.ok(db.prepare('SELECT COUNT(*) n FROM logs').get().n >= 4);

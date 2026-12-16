@@ -27,12 +27,40 @@ router.post('/', loginLimit, (req, res, next) => {
   });
 });
 
+// CURRENT_TIMESTAMP er UTC og gjøres om til norsk tid
+const norsk = (t, opt) => new Date(t.replace(' ', 'T') + 'Z').toLocaleString('nb-NO', { timeZone: 'Europe/Oslo', ...opt });
+const allUsers = () => db.prepare('SELECT * FROM users ORDER BY id DESC').all();
+const count = where => db.prepare(`SELECT COUNT(*) n FROM users ${where}`).get().n;
+
+// Oversikt med nøkkeltall, søk og siste hendelser
 router.get('/panel', requireLogin, (req, res) => {
-  // CURRENT_TIMESTAMP er UTC og gjøres om til norsk tid
-  const users = db.prepare('SELECT * FROM users ORDER BY id DESC').all().map(u => ({
-    ...u, time: new Date(u.created_at.replace(' ', 'T') + 'Z').toLocaleString('nb-NO', { timeZone: 'Europe/Oslo' })
-  }));
-  res.render('panel', { users, admin: req.session.admin });
+  const q = String(req.query.q || '').trim().slice(0, 100);
+  const users = allUsers()
+    .filter(u => `${u.name} ${u.email}`.toLowerCase().includes(q.toLowerCase()))
+    .map(u => ({ ...u, time: norsk(u.created_at, { dateStyle: 'medium', timeStyle: 'short' }) }));
+  res.render('panel', {
+    users, q, admin: req.session.admin,
+    stats: {
+      'Registrerte totalt': count(''),
+      'Siste 24 timer': count("WHERE created_at >= datetime('now', '-1 day')"),
+      'Siste 7 dager': count("WHERE created_at >= datetime('now', '-7 days')")
+    },
+    logs: db.prepare('SELECT * FROM logs ORDER BY id DESC LIMIT 15').all()
+  });
+});
+
+// Eksport til Excel. Apostrof hindrer at celler tolkes som formler.
+router.get('/eksport', requireLogin, (req, res) => {
+  const cell = v => `"${String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+  const rows = allUsers().map(u => [u.name, u.email, norsk(u.created_at)].map(cell).join(';'));
+  log('EKSPORT', `${req.session.admin} lastet ned listen`);
+  res.attachment('registrerte.csv').send('\ufeff' + ['Navn;E-post;Registrert', ...rows].join('\r\n'));
+});
+
+router.post('/slett/:id', requireLogin, (req, res) => {
+  const { changes } = db.prepare('DELETE FROM users WHERE id = ?').run(Number(req.params.id) || 0);
+  if (changes) log('SLETTING', `${req.session.admin} slettet en registrering`);
+  res.redirect('/resepsjon/panel');
 });
 
 router.post('/logg-ut', requireLogin, (req, res, next) => {

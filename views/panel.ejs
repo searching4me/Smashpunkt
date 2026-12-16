@@ -1,10 +1,24 @@
 <%- include('partials/top', { title: 'Administrasjon' }) %>
-<section class="intro"><h1>Administrasjon</h1>
-<p>Innlogget som <%= admin %>. Registrerte brukere: <strong><%= users.length %></strong></p>
-<form method="post" action="/resepsjon/logg-ut"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn">Logg ut</button></form></section>
-<div class="table" tabindex="0">
-<table><thead><tr><th>Navn</th><th>E-postadresse</th><th>Registrert</th></tr></thead><tbody>
-<% for (const u of users) { %><tr><td><%= u.name %></td><td><%= u.email %></td><td><%= u.time %></td></tr><% } %>
-<% if (!users.length) { %><tr><td colspan="3">Ingen registreringer ennå.</td></tr><% } %>
-</tbody></table></div>
+<section class="bar">
+  <div><h1>Resepsjonen</h1><p>Innlogget som <strong><%= admin %></strong></p></div>
+  <form method="post" action="/resepsjon/logg-ut"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn dark">Logg ut</button></form>
+</section>
+<section class="kpi"><% for (const [label, value] of Object.entries(stats)) { %><div><strong><%= value %></strong><%= label %></div><% } %></section>
+<section class="card">
+  <div class="bar"><h2>Registrerte brukere</h2><a class="btn" href="/resepsjon/eksport">Last ned CSV</a></div>
+  <form class="search" method="get" action="/resepsjon/panel">
+    <label class="skip" for="q">Søk</label><input id="q" name="q" type="search" value="<%= q %>" placeholder="Søk på navn eller e-post">
+    <button class="btn">Søk</button><% if (q) { %> <a href="/resepsjon/panel">Vis alle</a><% } %>
+  </form>
+  <div class="table" tabindex="0"><table>
+    <thead><tr><th>Navn</th><th>E-postadresse</th><th>Registrert</th><th>Handling</th></tr></thead><tbody>
+    <% for (const u of users) { %><tr><td><%= u.name %></td><td><a href="mailto:<%= u.email %>"><%= u.email %></a></td><td><%= u.time %></td>
+      <td><details><summary>Slett</summary><form method="post" action="/resepsjon/slett/<%= u.id %>"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="danger">Bekreft sletting</button></form></details></td></tr><% } %>
+    <% if (!users.length) { %><tr><td colspan="4"><%= q ? 'Ingen treff. Prøv et annet søk.' : 'Ingen registreringer ennå.' %></td></tr><% } %>
+  </tbody></table></div>
+</section>
+<section class="card"><h2>Siste hendelser</h2><div class="table" tabindex="0"><table>
+  <thead><tr><th>Tid</th><th>Type</th><th>Beskrivelse</th></tr></thead><tbody>
+  <% for (const l of logs) { %><tr><td><%= l.date %> <%= l.time %></td><td><%= l.type %></td><td><%= l.description %></td></tr><% } %>
+</tbody></table></div></section>
 <%- include('partials/bottom') %>
