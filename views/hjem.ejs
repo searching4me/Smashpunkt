@@ -1,16 +1,20 @@
 <%- include('partials/top', { title: 'Hjem' }) %>
 <section class="hero">
   <div>
-    <h1>Spill mer. Smil mer.</h1>
+    <h1>Spill mer.<br>Smil mer.</h1>
     <p>Velkommen til Smashpunkt – ditt nye padelsenter i Bergen.</p>
     <a class="btn" href="/registrer">Bli medlem</a> <a class="btn alt" href="/om-oss">Les mer om oss</a>
   </div>
-  <img src="/img/bane.svg" alt="Illustrasjon av en innendørs padelbane med racket og ball">
+  <div class="court" role="img" aria-label="Padelbane sett ovenfra med en ball som spilles frem og tilbake">
+    <i class="net"></i><i class="mid"></i><i class="p one"></i><i class="p two"></i><i class="ball"></i>
+  </div>
 </section>
-<section class="grid">
-  <article><h2>6 innendørsbaner</h2><p>Moderne padelbaner med gode spilleforhold.</p></article>
-  <article><h2>Kafé</h2><p>Et hyggelig sted å slappe av før eller etter spill.</p></article>
-  <article><h2>Utstyrsbutikk</h2><p>Finn padelutstyr som passer dine behov.</p></article>
+<div class="ticker" aria-hidden="true"><p>Padel i Bergen &#9679; 6 innendørsbaner &#9679; Kafé &#9679; Utstyrsbutikk &#9679; Trenere &#9679; Padel i Bergen &#9679; 6 innendørsbaner &#9679; Kafé &#9679; Utstyrsbutikk &#9679; Trenere &#9679; </p></div>
+<h2 class="title">Alt på ett sted</h2>
+<section class="grid feature">
+  <article><img src="/img/bane.svg" alt=""><h3>6 innendørsbaner</h3><p>Moderne padelbaner med gode spilleforhold.</p></article>
+  <article><img src="/img/kafe.svg" alt=""><h3>Kafé</h3><p>Et hyggelig sted å slappe av før eller etter spill.</p></article>
+  <article><img src="/img/butikk.svg" alt=""><h3>Utstyrsbutikk</h3><p>Finn padelutstyr som passer dine behov.</p></article>
 </section>
 <section class="stats"><p><strong>6</strong> padelbaner</p><p><strong>30</strong> ansatte</p><p>Et sosialt padelmiljø</p></section>
 <section><h2>Slik kommer du i gang</h2><ol class="grid steps">

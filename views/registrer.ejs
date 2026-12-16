@@ -1,9 +1,11 @@
 <%- include('partials/top', { title: 'Registrer deg' }) %>
-<section class="box">
+<section class="split">
+<div class="side"><h1>Bli med på laget</h1><p>Navn og e-post er alt vi trenger.</p><ul><li>6 innendørsbaner</li><li>Kafé og utstyrsbutikk</li><li>Trenere som hjelper deg</li></ul></div>
+<div class="box">
 <% if (done) { %>
-  <h1 role="status">Du er registrert</h1><p>Takk, <%= values.name %>. Vi sees på banen.</p><a class="btn" href="/">Til forsiden</a>
+  <p class="check" aria-hidden="true">&#10003;</p><h2 role="status">Du er registrert</h2><p>Takk, <%= values.name %>. Vi sees på banen.</p><a class="btn" href="/">Til forsiden</a>
 <% } else { %>
-  <h1>Registrer deg</h1>
+  <h2>Registrer deg</h2>
   <% if (Object.keys(errors).length) { %><p class="error" role="alert">Rett opp feltene under.</p><% } %>
   <form method="post" action="/registrer">
     <input type="hidden" name="_csrf" value="<%= csrf %>">
@@ -16,5 +18,5 @@
     <button class="btn">Registrer meg</button>
   </form>
 <% } %>
-</section>
+</div></section>
 <%- include('partials/bottom') %>
