@@ -1,18 +1,44 @@
 <%- include('partials/top', { title: 'Om oss' }) %>
-<section class="top">
-  <h1>Mer enn padel</h1><p>Smashpunkt AS er et nytt padelsenter i Bergen, med baner, kafé og butikk under samme tak.</p>
-  <nav class="chips" aria-label="På denne siden"><a href="#baner">Banene</a><a href="#kafe">Kaféen</a><a href="#butikk">Butikken</a><a href="#folk">Ansatte</a></nav>
-</section>
-<% for (const [id, img, alt, head, text] of [
-  ['baner','bane','Innendørs padelbane','Seks innendørsbaner','Spill hele året, uansett bergensvær. Banene har nett og glassvegger, og padel spilles vanligvis to mot to.'],
-  ['kafe','kafe','Kaffekopp på et kafébord','Kaféen','Et hyggelig sted å møte medspillerne før kampen, eller slappe av etterpå.'],
-  ['butikk','butikk','Padelracketer og baller','Utstyrsbutikken','Finn padelutstyr som passer dine behov. Vi hjelper deg å velge.']]) { %>
-<section class="row" id="<%= id %>"><img src="/img/<%= img %>.svg" alt="<%= alt %>"><div><h2><%= head %></h2><p><%= text %></p></div></section>
-<% } %>
-<section id="folk"><h2>30 ansatte, tre avdelinger</h2><div class="team">
-  <article><h3>Ledelse</h3><p>Ansvarlig for drift, administrasjon og utvikling av bedriften.</p></article>
-  <article><h3>Resepsjon</h3><p>Hjelper kunder med spørsmål, registrering og praktisk informasjon.</p></article>
-  <article><h3>Trenere</h3><p>Hjelper kunder med trening, teknikk og utvikling innen padel.</p></article>
-</div></section>
-<section class="join"><h2>Vi sees på banen</h2><a class="btn" href="/registrer">Bli medlem</a></section>
-<%- include('partials/bottom') %>
+  <section class="top">
+    <h1>Mer enn padel</h1>
+    <p>Smashpunkt AS er et nytt padelsenter i Bergen, med baner, kafé og butikk under samme tak.</p>
+    <nav class="chips" aria-label="På denne siden"><a href="#baner">Banene</a><a href="#kafe">Kaféen</a><a
+        href="#butikk">Butikken</a><a href="#folk">Ansatte</a></nav>
+  </section>
+  <% for (const [id, img, alt, head, text] of [ ['baner','bane','Innendørs padelbane','Seks innendørsbaner','Spill hele
+    året, uansett bergensvær. Banene har nett og glassvegger, og padel spilles vanligvis to mot to.'],
+    ['kafe','kafe','Kaffekopp på et kafébord','Kaféen','Et hyggelig sted å møte medspillerne før kampen, eller slappe av
+    etterpå.'], ['butikk','butikk','Padelracketer og baller','Utstyrsbutikken','Finn padelutstyr som passer dine behov.
+    Vi hjelper deg å velge.']]) { %>
+    <section class="row" id="<%= id %>"><img src="/img/<%= img %>.svg" alt="<%= alt %>">
+      <div>
+        <h2>
+          <%= head %>
+        </h2>
+        <p>
+          <%= text %>
+        </p>
+      </div>
+    </section>
+    <% } %>
+      <section id="folk">
+        <h2>30 ansatte, tre avdelinger</h2>
+        <div class="team">
+          <article>
+            <h3>Ledelse</h3>
+            <p>Ansvarlig for drift, administrasjon og utvikling av bedriften.</p>
+          </article>
+          <article>
+            <h3>Resepsjon</h3>
+            <p>Hjelper kunder med spørsmål, registrering og praktisk informasjon.</p>
+          </article>
+          <article>
+            <h3>Trenere</h3>
+            <p>Hjelper kunder med trening, teknikk og utvikling innen padel.</p>
+          </article>
+        </div>
+      </section>
+      <section class="join">
+        <h2>Vi sees på banen</h2><a class="btn" href="/registrer">Bli medlem</a>
+      </section>
+      <%- include('partials/bottom') %>
