@@ -1,12 +1,11 @@
 <%- include('partials/top', { title: 'Resepsjon' }) %>
-<section class="split">
-<div class="side"><h1>Resepsjonen</h1><p>Kun for ansatte.</p><ul><li>Se og søk i registreringer</li><li>Last ned listen</li><li>Følg med på hendelser</li></ul></div>
-<div class="box"><h2>Logg inn</h2>
-<% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
-<form method="post" action="/resepsjon">
-  <input type="hidden" name="_csrf" value="<%= csrf %>">
-  <label for="username">Brukernavn</label><input id="username" name="username" autocomplete="username" required>
-  <label for="password">Passord</label><input id="password" name="password" type="password" autocomplete="current-password" required>
-  <button class="btn">Logg inn</button>
-</form></div></section>
+<section class="gate"><div class="panel">
+  <img src="/img/merke.svg" alt="" width="80" height="80"><h1>Resepsjonen</h1><p>Logg inn for ansatte</p>
+  <% if (error) { %><p class="alert" role="alert"><%= error %></p><% } %>
+  <form method="post" action="/resepsjon"><input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label for="username">Brukernavn</label><input id="username" name="username" autocomplete="username" required>
+    <label for="password">Passord</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn wide">Logg inn</button>
+  </form>
+</div></section>
 <%- include('partials/bottom') %>

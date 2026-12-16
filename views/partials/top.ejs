@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><%= title %> | Smashpunkt</title>
-<link rel="stylesheet" href="/css/style.css"><script src="/js/menu.js" defer></script>
+<link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/sider.css"><script src="/js/menu.js" defer></script>
 </head>
-<body>
+<body class="<%= title === 'Hjem' ? 'home' : 'sub' %>">
 <a class="skip" href="#innhold">Hopp til innhold</a>
 <header>
   <a href="/"><img src="/img/logo.svg" alt="Smashpunkt AS, til forsiden" width="200" height="40"></a>
