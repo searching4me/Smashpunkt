@@ -1,0 +1,10 @@
+<%- include('partials/top', { title: 'Administrasjon' }) %>
+<section class="intro"><h1>Administrasjon</h1>
+<p>Innlogget som <%= admin %>. Registrerte brukere: <strong><%= users.length %></strong></p>
+<form method="post" action="/resepsjon/logg-ut"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn">Logg ut</button></form></section>
+<div class="table" tabindex="0">
+<table><thead><tr><th>Navn</th><th>E-postadresse</th><th>Registrert</th></tr></thead><tbody>
+<% for (const u of users) { %><tr><td><%= u.name %></td><td><%= u.email %></td><td><%= u.time %></td></tr><% } %>
+<% if (!users.length) { %><tr><td colspan="3">Ingen registreringer ennå.</td></tr><% } %>
+</tbody></table></div>
+<%- include('partials/bottom') %>
