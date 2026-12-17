@@ -1,41 +1,21 @@
 <%- include('partials/top', { title: 'Registrer deg' }) %>
-  <section class="stage">
-    <div class="pitch">
-      <h1>Din første serve starter her</h1>
-      <ol>
-        <li>Skriv navn og e-post</li>
-        <li>Få bekreftelse på skjermen</li>
-        <li>Møt oss på senteret</li>
-      </ol>
-    </div>
-    <div class="panel">
-      <% if (done) { %>
-        <p class="check" aria-hidden="true">&#10003;</p>
-        <h2 role="status">Du er registrert</h2>
-        <p>Takk, <%= values.name %>. Vi sees på banen.</p><a class="btn dark" href="/">Til forsiden</a>
-        <% } else { %>
-          <h2>Registrer deg</h2>
-          <% if (Object.keys(errors).length) { %>
-            <p class="alert" role="alert">Rett opp feltene under.</p>
-            <% } %>
-              <form method="post" action="/registrer"><input type="hidden" name="_csrf" value="<%= csrf %>">
-                <label for="name">Fullt navn</label><input id="name" name="name" autocomplete="name" required
-                  minlength="2" maxlength="100" value="<%= values.name || '' %>">
-                <% if (errors.name) { %>
-                  <p class="error">
-                    <%= errors.name %>
-                  </p>
-                  <% } %>
-                    <label for="email">E-postadresse</label><input id="email" name="email" type="email"
-                      autocomplete="email" required maxlength="254" value="<%= values.email || '' %>">
-                    <% if (errors.email) { %>
-                      <p class="error">
-                        <%= errors.email %>
-                      </p>
-                      <% } %>
-                        <button class="btn dark wide">Registrer meg</button>
-              </form>
-              <% } %>
-    </div>
-  </section>
-  <%- include('partials/bottom') %>
+<section class="stage">
+  <div class="pitch"><h1>Din første serve starter her</h1>
+    <ol><li>Skriv navn og e-post</li><li>Få bekreftelse på skjermen</li><li>Møt oss på senteret</li></ol></div>
+  <div class="panel">
+  <% if (done) { %>
+    <p class="check" aria-hidden="true">&#10003;</p><h2 role="status">Du er registrert</h2><p>Takk, <%= values.name %>. Vi sees på banen.</p><a class="btn dark" href="/">Til forsiden</a>
+  <% } else { %>
+    <h2>Registrer deg</h2>
+    <% if (Object.keys(errors).length) { %><p class="alert" role="alert">Rett opp feltene under.</p><% } %>
+    <form method="post" action="/registrer"><input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label for="name">Fullt navn</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="100" value="<%= values.name || '' %>">
+      <% if (errors.name) { %><p class="error"><%= errors.name %></p><% } %>
+      <label for="email">E-postadresse</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" value="<%= values.email || '' %>">
+      <% if (errors.email) { %><p class="error"><%= errors.email %></p><% } %>
+      <button class="btn dark wide">Registrer meg</button>
+    </form>
+  <% } %>
+  </div>
+</section>
+<%- include('partials/bottom') %>
